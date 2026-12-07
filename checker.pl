@@ -1,4 +1,5 @@
-#!/usr/bin/perl -w
+#!C:/perl/bin/perl -w
+
 use strict;
 use Mojo::UserAgent;
 use DBIx::Custom;
@@ -44,10 +45,14 @@ my $result = "SMS: $chsvs[0]\tEmail: $chsvs[1]";
 
 print $log "Insert result to database...";
 
-my $dbi = DBIx::Custom->connect($config{'dsn'});
+my $dbi = DBIx::Custom->connect(
+		dsn => $config{'dsn'},
+		#user => $config{'db_user'}, #Uncomment for MySQL db
+		#passwd => $config{'db_passwd'}, #Uncomment for MySQL db
+	);
 my $insert = $dbi->insert(
 	{
-		cdate => \'datetime()',
+		cdate => \'datetime()', #Change for SQLite: 'NOW()',
 		result => $result,
 	},
 	table => 'services',
