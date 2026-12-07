@@ -48,7 +48,7 @@ print $log "Insert result to database...";
 my $dbi = DBIx::Custom->connect(
 		dsn => $config{'dsn'},
 		#user => $config{'db_user'}, #Uncomment for MySQL db
-		#passwd => $config{'db_passwd'}, #Uncomment for MySQL db
+		#password => $config{'db_passwd'}, #Uncomment for MySQL db
 	);
 my $insert = $dbi->insert(
 	{
