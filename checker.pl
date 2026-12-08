@@ -24,7 +24,7 @@ close CONFIG;
 my $ua = Mojo::UserAgent->new;
 my $tx;
 
-print $log "Send query to SMS service: $config{'sms_url'}...";
+print $log "Send query to SMS service $config{'sms_url'}...";
 
 $tx = $ua->get("$config{'sms_url'}?user=$config{'sms_login'}&pass=$config{'sms_pass'}&smsid=$config{'sms_id'}")->result;
 $chsvs[0] = $tx->message;
@@ -39,7 +39,7 @@ $tx = $ua->get($config{'email_url'},{
 		})->result;
 $chsvs[1] = $tx->message;
 
-print $log "Result is: $chsvs[0]\n";
+print $log "Result is: $chsvs[1]\n";
 
 my $result = "SMS: $chsvs[0]\tEmail: $chsvs[1]";
 
@@ -47,8 +47,8 @@ print $log "Insert result to database...";
 
 my $dbi = DBIx::Custom->connect(
 		dsn => $config{'dsn'},
-		#user => $config{'db_user'}, #Uncomment for MySQL db
-		#password => $config{'db_passwd'}, #Uncomment for MySQL db
+		user => $config{'db_user'},
+		password => $config{'db_passwd'}, 
 	);
 my $insert = $dbi->insert(
 	{
